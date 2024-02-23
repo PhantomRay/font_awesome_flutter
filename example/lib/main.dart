@@ -48,52 +48,59 @@ class FontAwesomeGalleryHomeState extends State<FontAwesomeGalleryHome> {
       appBar: _isSearching ? _searchBar(context) : _titleBar(),
       body: Scrollbar(
         thumbVisibility: kIsWeb,
-        child: GridView.builder(
-          itemCount: filteredIcons.length,
-          gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-            maxCrossAxisExtent: 300,
-          ),
-          itemBuilder: (context, index) {
-            final icon = filteredIcons[index];
-
-            return InkWell(
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute<void>(
-                    builder: (BuildContext context) {
-                      return GestureDetector(
-                        onTap: () {
-                          Navigator.of(context).pop();
-                        },
-                        child: Container(
-                          color: Colors.white,
-                          alignment: Alignment.center,
-                          child: Hero(
-                            tag: icon,
-                            child: FaIcon(
-                              icon.iconData,
-                              size: 100,
-                            ),
-                          ),
+        child: Column(
+          children: [
+            _compare(),
+            const SizedBox(height: 20),
+            Expanded(
+              child: GridView.builder(
+                itemCount: filteredIcons.length,
+                gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                  maxCrossAxisExtent: 300,
+                ),
+                itemBuilder: (context, index) {
+                  final icon = filteredIcons[index];
+                  return InkWell(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (BuildContext context) {
+                            return GestureDetector(
+                              onTap: () {
+                                Navigator.of(context).pop();
+                              },
+                              child: Container(
+                                color: Colors.white,
+                                alignment: Alignment.center,
+                                child: Hero(
+                                  tag: icon,
+                                  child: FaIcon(
+                                    icon.iconData,
+                                    size: 100,
+                                  ),
+                                ),
+                              ),
+                            );
+                          },
                         ),
                       );
                     },
-                  ),
-                );
-              },
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: <Widget>[
-                  Hero(tag: icon, child: FaIcon(icon.iconData)),
-                  Container(
-                    padding: const EdgeInsets.only(top: 16.0),
-                    child: Text(icon.title),
-                  )
-                ],
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: <Widget>[
+                        Hero(tag: icon, child: FaIcon(icon.iconData)),
+                        Container(
+                          padding: const EdgeInsets.only(top: 16.0),
+                          child: Text(icon.title),
+                        )
+                      ],
+                    ),
+                  );
+                },
               ),
-            );
-          },
+            ),
+          ],
         ),
       ),
     );
@@ -145,6 +152,26 @@ class FontAwesomeGalleryHomeState extends State<FontAwesomeGalleryHome> {
         style: const TextStyle(fontSize: 18.0),
         decoration: const InputDecoration(border: InputBorder.none),
       ),
+    );
+  }
+
+  Widget _compare() {
+    var materialIcon = const Icon(Icons.favorite, size: 18, color: Colors.white);
+    var faIcon = const FaIcon(FontAwesomeIcons.solidHeart, size: 18, color: Colors.white);
+
+    return Row(
+      children: [_circle(materialIcon), _circle(faIcon)],
+    );
+  }
+
+  Widget _circle(Widget child) {
+    return Container(
+      padding:const EdgeInsets.all(10),
+      decoration:const BoxDecoration(
+        color: Colors.blue,
+        shape: BoxShape.circle,
+      ),
+      child: child,
     );
   }
 }

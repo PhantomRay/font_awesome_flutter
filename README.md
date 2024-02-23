@@ -1,3 +1,16 @@
+#自定义编译步骤:
+
+##1.下载font-awesome-pro文件
+[https://github.com/eliyantosarage/font-awesome-pro](https://github.com/eliyantosarage/font-awesome-pro)
+
+* 将 fontawesome-pro-6.5.1-web/webfonts/*.ttf 文件拷贝到 lib/fonts 文件夹下
+* 将 fontawesome-pro-6.5.1-web/metadata/icon.json 文件拷贝到 lib/fonts 文件夹下
+
+##2.编译
+* 进入 util 目录
+* 执行 `chmod +x configurator.sh`
+* 执行 `./configurator.sh`
+
 # font_awesome_flutter 
 
 [![Flutter Community: font_awesome_flutter](https://fluttercommunity.dev/_github/header/font_awesome_flutter)](https://github.com/fluttercommunity/community)
